@@ -5,29 +5,43 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import java.util.List;
+import java.util.ArrayList;
 
 import edu.shadsluiter.comments.data.CommentsDAO;
+import edu.shadsluiter.comments.model.AppComment;
 
 @Controller
 public class MainController {
 
-    // Simple in-memory DAO instance for now
     private final CommentsDAO commentsDAO = new CommentsDAO();
 
-    // Show the page with the list of comments
     @GetMapping("/")
-    public String index(Model model) {
-        model.addAttribute("comments", commentsDAO.getComments());
-        return "index";  // resolves to src/main/resources/templates/index.html
+    public String index(Model model,
+            @RequestParam(name = "author", required = false) String author) {
+
+        List<AppComment> allComments = commentsDAO.getComments();
+        List<AppComment> filteredComments = new ArrayList<>();
+
+        for (AppComment comment : allComments) {
+            if (author == null || author.isBlank() ||
+                comment.getAuthor().equalsIgnoreCase(author.trim())) {
+                filteredComments.add(comment);
+            }
+        }
+
+        model.addAttribute("comments", filteredComments);
+        model.addAttribute("displayedCount", filteredComments.size());
+        model.addAttribute("totalCount", allComments.size());
+        model.addAttribute("author", author);
+
+        return "index";
     }
 
-    // Handle the form submission
     @PostMapping("/submitComment")
     public String submitComment(String author, String content) {
         commentsDAO.addComment(author, content);
 
-        // PRG pattern: redirect so refresh doesn’t resubmit the form
         return "redirect:/";
     }
- 
 }
