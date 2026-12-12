@@ -59,6 +59,7 @@
                     <th>ID</th>
                     <th>Author</th>
                     <th>Comment</th>
+                    <th>Date and Time</th>
                     <th>Submitted At</th>
                 </tr>
             </thead>
@@ -67,6 +68,7 @@
                     <td th:text="${comment.id}"></td>
                     <td th:text="${comment.author}"></td>
                     <td th:text="${comment.content}"></td>
+                    <td th:text="${comment.createdAt}"></td>
                     <td th:text="${comment.createdAt}"></td>
                 </tr>
             </tbody>
