@@ -4,40 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comments Application</title>
-    <link href="style.css" rel="stylesheet"  >
-<div class="container">
-  <h1>Welcome to the comments application!</h1>
-  <!-- table of comments-->
-   <table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Author</th>
-            <th>Comment</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr th:each="comment : ${comments}">
-            <td th:text="${comment.id}"></td>
-            <td th:text="${comment.author}"></td>
-            <td th:text="${comment.content}"></td>
-        </tr>
-    </tbody>
-</table>
 
-    <!-- form to add comments   -->
-    <form th:action="@{/submitComment}" method="post">
-      <div class="mb-3">
-        <label for="content" class="form-label">New Comment</label>
-        <input type="text" class="form-control" id="content" name="content" required>
-      </div>
-        <div class="mb-3">
-        <label for="author" class="form-label">Your name</label>
-        <input type="text" class="form-control" id="author" name="author" required>
-      </div>
-      <button type="submit" class="btn btn-primary">Add Comment</button>
-    </form>
- 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 40px;
+        }
 
+        h1 {
+            color: #243b53;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #243b53;
+            color: white;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background-color: #243b53;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome to the comments application!</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Author</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="comment : ${comments}">
+                    <td th:text="${comment.id}"></td>
+                    <td th:text="${comment.author}"></td>
+                    <td th:text="${comment.content}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <form th:action="@{/submitComment}" method="post">
+            <div class="mb-3">
+                <label for="content">New Comment</label>
+                <input type="text" id="content" name="content" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="author">Your name</label>
+                <input type="text" id="author" name="author" required>
+            </div>
+
+            <button type="submit">Add Comment</button>
+        </form>
+    </div>
 </body>
 </html>
